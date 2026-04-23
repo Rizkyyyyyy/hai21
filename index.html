@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bank Arto Moro – Solusi Kredit Terbaik</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0a1628;
+      --gold: #c9a84c;
+      --gold-light: #e8c97a;
+      --cream: #f8f4ec;
+      --white: #ffffff;
+      --gray: #6b7280;
+      --light: #f1ede4;
+      --green: #1a6b4a;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--navy); overflow-x: hidden; }
+
+    /* ─── NAVBAR ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(10, 22, 40, 0.97); backdrop-filter: blur(12px);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%; height: 70px;
+      border-bottom: 1px solid rgba(201, 168, 76, 0.25);
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; }
+    .logo-text { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: var(--white); letter-spacing: 0.02em; }
+    .logo-text span { color: var(--gold); }
+    nav ul { display: flex; gap: 32px; list-style: none; }
+    nav ul li a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 14px; font-weight: 500; letter-spacing: 0.03em; transition: color 0.2s; }
+    nav ul li a:hover { color: var(--gold); }
+    .nav-cta { background: linear-gradient(135deg, var(--gold), var(--gold-light)) !important; color: var(--navy) !important; padding: 8px 20px; border-radius: 6px; font-weight: 600 !important; }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh; background: var(--navy);
+      display: flex; align-items: center; position: relative;
+      overflow: hidden; padding: 100px 5% 60px;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 70% at 70% 50%, rgba(201,168,76,0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 10% 80%, rgba(26,107,74,0.15) 0%, transparent 60%);
+    }
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(201,168,76,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(201,168,76,0.05) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-inner { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 48px; }
+    .hero-content { max-width: 580px; flex: 1; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(201,168,76,0.15); border: 1px solid rgba(201,168,76,0.4);
+      color: var(--gold-light); font-size: 12px; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 6px 16px; border-radius: 100px; margin-bottom: 28px;
+    }
+    .hero-badge::before { content: ''; width: 6px; height: 6px; background: var(--gold); border-radius: 50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:0.5; transform:scale(1.4); } }
+    .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.4rem, 4vw, 3.6rem); font-weight: 900; color: var(--white); line-height: 1.1; margin-bottom: 22px; }
+    .hero h1 em { font-style: normal; background: linear-gradient(135deg, var(--gold), var(--gold-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { font-size: 16px; font-weight: 300; color: rgba(255,255,255,0.65); line-height: 1.75; margin-bottom: 40px; max-width: 500px; }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-primary { background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: var(--navy); padding: 14px 32px; border-radius: 8px; font-weight: 700; font-size: 15px; text-decoration: none; border: none; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 24px rgba(201,168,76,0.4); display: inline-flex; align-items: center; gap: 8px; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(201,168,76,0.5); }
+    .btn-outline { background: transparent; color: var(--white); padding: 14px 32px; border-radius: 8px; font-weight: 600; font-size: 15px; text-decoration: none; border: 1px solid rgba(255,255,255,0.3); cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px; }
+    .btn-outline:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.6); }
+    .hero-stats { display: flex; gap: 40px; margin-top: 48px; }
+    .stat-item { text-align: center; }
+    .stat-num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; color: var(--gold); display: block; }
+    .stat-label { font-size: 11px; font-weight: 500; color: rgba(255,255,255,0.5); letter-spacing: 0.05em; text-transform: uppercase; }
+
+    /* ─── SECTIONS ─── */
+    section { padding: 90px 5%; }
+    .section-tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 900; color: var(--navy); line-height: 1.15; margin-bottom: 16px; }
+    .section-sub { font-size: 16px; font-weight: 300; color: var(--gray); line-height: 1.7; max-width: 560px; margin-bottom: 56px; }
+
+    /* ─── PRODUCTS ─── */
+    .products-bg { background: var(--white); }
+    .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+    .product-card { background: var(--cream); border: 1px solid rgba(201,168,76,0.2); border-radius: 16px; padding: 36px 32px; position: relative; overflow: hidden; transition: transform 0.3s, box-shadow 0.3s; cursor: default; }
+    .product-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--gold), var(--gold-light)); transform: scaleX(0); transform-origin: left; transition: transform 0.3s; }
+    .product-card:hover { transform: translateY(-6px); box-shadow: 0 20px 48px rgba(10,22,40,0.1); }
+    .product-card:hover::before { transform: scaleX(1); }
+    .product-icon { width: 52px; height: 52px; background: linear-gradient(135deg, var(--navy), #1a2f50); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 24px; }
+    .product-card h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+    .product-card > p { font-size: 14px; color: var(--gray); line-height: 1.7; margin-bottom: 20px; }
+    .product-meta { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+    .meta-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+    .meta-label { color: var(--gray); font-weight: 400; }
+    .meta-val { color: var(--navy); font-weight: 600; background: rgba(201,168,76,0.15); padding: 2px 10px; border-radius: 100px; font-size: 12px; }
+    .card-tabs { display: flex; gap: 0; margin-bottom: 16px; border-bottom: 2px solid rgba(201,168,76,0.2); }
+    .card-tab { font-size: 12px; font-weight: 600; color: var(--gray); padding: 8px 14px; cursor: pointer; border: none; border-bottom: 2px solid transparent; margin-bottom: -2px; transition: all 0.2s; letter-spacing: 0.03em; background: none; font-family: 'DM Sans', sans-serif; }
+    .card-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+    .card-tab:hover { color: var(--navy); }
+    .card-panel { display: none; }
+    .card-panel.active { display: block; }
+    .panel-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .panel-list li { font-size: 13px; color: var(--gray); line-height: 1.55; display: flex; gap: 8px; align-items: flex-start; }
+    .panel-list li::before { content: '✓'; color: var(--gold); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+    .panel-list li.warn { font-size: 12px; color: #9b2c2c; font-weight: 500; background: rgba(254,215,215,0.5); border-radius: 6px; padding: 8px 10px; margin-top: 6px; line-height: 1.6; }
+    .panel-list li.warn::before { content: '⚠'; color: #e53e3e; }
+
+    /* ─── BENEFITS ─── */
+    .benefits-bg { background: var(--navy); }
+    .benefits-bg .section-title { color: var(--white); }
+    .benefits-bg .section-sub { color: rgba(255,255,255,0.5); }
+    .benefits-bg .section-tag { color: var(--gold); }
+    .benefits-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .benefit-item { padding: 32px 28px; border: 1px solid rgba(201,168,76,0.15); border-radius: 14px; background: rgba(255,255,255,0.03); transition: background 0.3s; }
+    .benefit-item:hover { background: rgba(201,168,76,0.06); }
+    .benefit-num { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 900; color: rgba(201,168,76,0.2); display: block; margin-bottom: 12px; line-height: 1; }
+    .benefit-item h4 { font-size: 16px; font-weight: 600; color: var(--white); margin-bottom: 8px; }
+    .benefit-item p { font-size: 14px; font-weight: 300; color: rgba(255,255,255,0.5); line-height: 1.65; }
+
+    /* ─── SIMULASI ─── */
+    .sim-section { background: var(--white); }
+
+    .sim-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    /* Kalkulator */
+    .sim-calculator {
+      background: var(--cream);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 20px;
+      padding: 36px;
+    }
+
+    .sim-calculator h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .sim-calculator > p {
+      font-size: 14px;
+      color: var(--gray);
+      margin-bottom: 28px;
+    }
+
+    .sim-input-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .sim-field { display: flex; flex-direction: column; gap: 6px; }
+    .sim-field label { font-size: 12px; font-weight: 600; color: var(--navy); letter-spacing: 0.03em; text-transform: uppercase; }
+
+    .sim-field input[type="number"] {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid #e5e0d5;
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      color: var(--navy);
+      background: var(--white);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .sim-field input[type="number"]:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201,168,76,0.15);
+    }
+
+    .tenor-wrap { margin-bottom: 24px; }
+    .tenor-wrap label { font-size: 12px; font-weight: 600; color: var(--navy); letter-spacing: 0.03em; text-transform: uppercase; display: block; margin-bottom: 10px; }
+
+    .tenor-slider-row { display: flex; align-items: center; gap: 12px; }
+    .tenor-slider-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--gold);
+      height: 4px;
+      cursor: pointer;
+    }
+    .tenor-badge {
+      background: var(--navy);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 100px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .tenor-minmax {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--gray);
+      margin-top: 6px;
+    }
+
+    /* Hasil */
+    .sim-result {
+      background: var(--navy);
+      border-radius: 14px;
+      padding: 24px;
+      display: none;
+      margin-top: 4px;
+    }
+
+    .sim-result-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+      text-align: center;
+    }
+
+    .res-block {}
+    .res-label {
+      font-size: 10px;
+      color: rgba(255,255,255,0.5);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+      display: block;
+    }
+    .res-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 900;
+    }
+    .res-value.gold { color: var(--gold); }
+    .res-value.white { color: var(--white); }
+    .res-value.green { color: #7dd3b0; }
+
+    .sim-empty {
+      border: 1.5px dashed rgba(201,168,76,0.3);
+      border-radius: 14px;
+      padding: 24px;
+      text-align: center;
+      color: var(--gray);
+      font-size: 13px;
+      margin-top: 4px;
+    }
+    .sim-empty span { display: block; font-size: 24px; margin-bottom: 8px; }
+
+    /* Tabel referensi */
+    .sim-tabel {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .sim-tabel-img img {
+      width: 380px;
+      max-width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 12px 40px rgba(10,22,40,0.12);
+      border: 1px solid rgba(201,168,76,0.2);
+    }
+
+    .sim-tabel-info {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .sim-tabel-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0;
+    }
+
+    .tabel-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tabel-tag {
+      background: rgba(201,168,76,0.12);
+      border: 1px solid rgba(201,168,76,0.3);
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 100px;
+    }
+
+    .tabel-note {
+      background: var(--navy);
+      border-radius: 12px;
+      padding: 16px 20px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.7;
+    }
+    .tabel-note strong { color: var(--gold); }
+
+    /* ─── FORM ─── */
+    .form-section { background: var(--light); }
+    .form-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+    .form-steps { display: flex; flex-direction: column; gap: 16px; }
+    .step { display: flex; gap: 14px; align-items: flex-start; }
+    .step-num { width: 32px; height: 32px; flex-shrink: 0; background: var(--navy); color: var(--gold); font-family: 'Playfair Display', serif; font-weight: 700; font-size: 14px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .step-text h5 { font-size: 14px; font-weight: 600; color: var(--navy); margin-bottom: 3px; }
+    .step-text p { font-size: 13px; color: var(--gray); line-height: 1.5; }
+    .form-card { background: var(--white); border-radius: 20px; padding: 40px; box-shadow: 0 8px 40px rgba(10,22,40,0.08); border: 1px solid rgba(201,168,76,0.15); }
+    .form-card h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    .form-card > p { font-size: 14px; color: var(--gray); margin-bottom: 28px; }
+    .form-group { margin-bottom: 18px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--navy); margin-bottom: 6px; letter-spacing: 0.02em; }
+    .form-group label span { color: #e53e3e; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 11px 16px; border: 1.5px solid #e5e0d5; border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--navy); background: #fdfaf5; outline: none; transition: border-color 0.2s, box-shadow 0.2s; appearance: none; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,168,76,0.15); }
+    .form-group textarea { min-height: 90px; resize: vertical; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .submit-btn { width: 100%; background: linear-gradient(135deg, #25D366, #128C7E); color: var(--white); padding: 15px; border-radius: 10px; font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 700; border: none; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 8px; box-shadow: 0 4px 20px rgba(37,211,102,0.35); }
+    .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(37,211,102,0.45); }
+    .form-note { text-align: center; font-size: 12px; color: var(--gray); margin-top: 12px; line-height: 1.5; }
+
+    /* ─── FOOTER ─── */
+    footer { background: var(--navy); padding: 50px 5% 30px; border-top: 1px solid rgba(201,168,76,0.2); }
+    .footer-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 32px; margin-bottom: 40px; }
+    .footer-brand p { font-size: 14px; color: rgba(255,255,255,0.4); max-width: 280px; line-height: 1.7; margin-top: 12px; }
+    .footer-links h5 { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+    .footer-links ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .footer-links ul li a { color: rgba(255,255,255,0.45); text-decoration: none; font-size: 14px; transition: color 0.2s; }
+    .footer-links ul li a:hover { color: var(--white); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.07); padding-top: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .footer-bottom p { font-size: 13px; color: rgba(255,255,255,0.3); }
+
+    /* ─── ANIMATIONS ─── */
+    .fade-up { opacity: 0; transform: translateY(28px); animation: fadeUp 0.7s forwards; }
+    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.22s; }
+    .delay-3 { animation-delay: 0.36s; }
+    .delay-4 { animation-delay: 0.5s; }
+
+    /* ─── WA FLOAT ─── */
+    .wa-float { position: fixed; bottom: 28px; right: 28px; z-index: 999; width: 56px; height: 56px; background: #25D366; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; box-shadow: 0 4px 20px rgba(37,211,102,0.5); text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; animation: bounce 2s 1s ease-in-out; }
+    @keyframes bounce { 0%,100% { transform: translateY(0); } 40% { transform: translateY(-10px); } 60% { transform: translateY(-5px); } }
+    .wa-float:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,0.6); }
+
+    /* ─── RESPONSIVE ─── */
+    /* hamburger */
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 6px; background: none; border: none; }
+    .hamburger span { display: block; width: 22px; height: 2px; background: var(--white); border-radius: 2px; transition: all 0.3s; }
+    .mobile-menu { display: none; position: fixed; top: 70px; left: 0; right: 0; background: rgba(10,22,40,0.98); backdrop-filter: blur(12px); padding: 20px 5% 28px; border-bottom: 1px solid rgba(201,168,76,0.2); z-index: 99; }
+    .mobile-menu.open { display: block; }
+    .mobile-menu ul { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+    .mobile-menu ul li a { display: block; color: rgba(255,255,255,0.8); text-decoration: none; font-size: 15px; font-weight: 500; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.07); transition: color 0.2s; }
+    .mobile-menu ul li:last-child a { margin-top: 8px; background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: var(--navy) !important; text-align: center; border-radius: 8px; padding: 13px; font-weight: 700; border-bottom: none; }
+
+    @media (max-width: 900px) {
+      .hero-inner { flex-direction: column; }
+      .sim-layout { gap: 32px; }
+      .sim-tabel { grid-template-columns: 1fr; }
+      .sim-tabel-img img { width: 100%; }
+    }
+    @media (max-width: 768px) {
+      nav ul { display: none; }
+      .hamburger { display: flex; }
+      .nav-logo img { margin-left: 0 !important; height: 48px !important; }
+      section { padding: 56px 5%; }
+      .hero { padding: 90px 5% 48px; }
+      .hero-inner { flex-direction: column; gap: 28px; }
+      .hero h1 { font-size: 1.9rem; }
+      .hero p { font-size: 14px; }
+      .hero-btns { flex-direction: column; gap: 10px; }
+      .hero-btns a { text-align: center; justify-content: center; }
+      .hero-stats { gap: 18px; }
+      .hero-inner > div[style] { display: none; }
+      .products-grid { grid-template-columns: 1fr; }
+      .benefits-grid { grid-template-columns: 1fr 1fr; }
+      .sim-calculator { padding: 22px 18px; max-width: 100%; }
+      .sim-input-grid { grid-template-columns: 1fr; gap: 12px; }
+      .sim-result-grid { grid-template-columns: 1fr; gap: 10px; }
+      .sim-tabel { grid-template-columns: 1fr; gap: 20px; }
+      .sim-tabel-img img { width: 100%; }
+      .form-wrapper { grid-template-columns: 1fr; gap: 32px; }
+      .form-row { grid-template-columns: 1fr; }
+      .form-card { padding: 24px 18px; }
+      .section-title { font-size: 1.65rem; }
+      .section-sub { font-size: 14px; margin-bottom: 32px; }
+    }
+    @media (max-width: 480px) {
+      .benefits-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 1.65rem; }
+      .btn-primary, .btn-outline { padding: 12px 20px; font-size: 14px; }
+      .footer-top { flex-direction: column; gap: 20px; }
+      .hero-stats .stat-num { font-size: 1.5rem; }
+    }
+
+    /* ─── POPUP SUKSES ─── */
+    .popup-overlay {
+      position: fixed; inset: 0; z-index: 9999;
+      background: rgba(10,22,40,0.75);
+      backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+    .popup-overlay.show {
+      opacity: 1; pointer-events: all;
+    }
+    .popup-card {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 48px 40px 40px;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      position: relative;
+      transform: translateY(24px) scale(0.97);
+      transition: transform 0.35s ease;
+      border: 1px solid rgba(201,168,76,0.2);
+      box-shadow: 0 32px 80px rgba(10,22,40,0.25);
+    }
+    .popup-overlay.show .popup-card {
+      transform: translateY(0) scale(1);
+    }
+    .popup-icon-ring {
+      width: 80px; height: 80px;
+      background: linear-gradient(135deg, #d4f5e2, #a8edca);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 24px;
+      font-size: 36px;
+      animation: popIn 0.5s 0.2s both;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.4); opacity: 0; }
+      70% { transform: scale(1.15); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .popup-tag {
+      display: inline-block;
+      background: rgba(201,168,76,0.12);
+      border: 1px solid rgba(201,168,76,0.35);
+      color: #9a7a2a;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      border-radius: 100px;
+      margin-bottom: 16px;
+    }
+    .popup-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+    .popup-name {
+      color: var(--gold);
+    }
+    .popup-desc {
+      font-size: 14px;
+      color: var(--gray);
+      line-height: 1.75;
+      margin-bottom: 28px;
+    }
+    .popup-divider {
+      width: 40px; height: 2px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      border-radius: 2px;
+      margin: 0 auto 20px;
+    }
+    .popup-steps {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+    .popup-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .popup-step-icon {
+      width: 40px; height: 40px;
+      background: var(--cream);
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+    }
+    .popup-step span {
+      font-size: 11px;
+      color: var(--gray);
+      font-weight: 500;
+      text-align: center;
+      max-width: 72px;
+      line-height: 1.35;
+    }
+    .popup-close-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--navy), #1a2f50);
+      color: var(--white);
+      border: none;
+      border-radius: 10px;
+      padding: 14px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+    .popup-close-btn:hover {
+      opacity: 0.88;
+      transform: translateY(-1px);
+    }
+    .popup-note {
+      font-size: 12px;
+      color: #aaa;
+      margin-top: 10px;
+    }
+    @media (max-width: 480px) {
+      .popup-card { padding: 36px 24px 28px; }
+      .popup-title { font-size: 1.35rem; }
+      .popup-steps { gap: 14px; }
+    }
+
+    /* ─── SCROLL PROGRESS BAR ─── */
+    .scroll-bar {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      z-index: 9999; transition: width 0.1s linear;
+      box-shadow: 0 0 8px rgba(201,168,76,0.6);
+    }
+
+    /* ─── SCROLL TO TOP ─── */
+    .scroll-top {
+      position: fixed; bottom: 96px; right: 28px; z-index: 998;
+      width: 44px; height: 44px;
+      background: var(--navy); border: 1px solid rgba(201,168,76,0.4);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      color: var(--gold); font-size: 18px; cursor: pointer;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s, transform 0.3s;
+      box-shadow: 0 4px 16px rgba(10,22,40,0.3);
+    }
+    .scroll-top.visible { opacity: 1; pointer-events: all; }
+    .scroll-top:hover { transform: translateY(-3px); }
+
+    /* ─── REVEAL ANIMATION ─── */
+    .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.revealed { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    /* ─── TESTIMONI ─── */
+    .testi-bg { background: var(--cream); }
+    .testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    .testi-card {
+      background: var(--white); border-radius: 18px; padding: 32px 28px;
+      border: 1px solid rgba(201,168,76,0.15);
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative;
+    }
+    .testi-card:hover { transform: translateY(-5px); box-shadow: 0 16px 48px rgba(10,22,40,0.09); }
+    .testi-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem; line-height: 1; color: var(--gold-light);
+      margin-bottom: 4px; display: block;
+    }
+    .testi-text {
+      font-size: 14px; color: var(--gray); line-height: 1.75;
+      margin-bottom: 24px; font-style: italic;
+    }
+    .testi-footer { display: flex; align-items: center; gap: 12px; }
+    .testi-avatar {
+      width: 46px; height: 46px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--navy), #1a2f50);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif; font-weight: 700;
+      font-size: 16px; color: var(--gold); flex-shrink: 0;
+    }
+    .testi-name { font-size: 14px; font-weight: 600; color: var(--navy); }
+    .testi-role { font-size: 12px; color: var(--gray); margin-top: 2px; }
+    .testi-stars { color: #f59e0b; font-size: 13px; letter-spacing: 1px; margin-bottom: 2px; }
+    .testi-badge {
+      position: absolute; top: 20px; right: 20px;
+      background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.3);
+      color: #9a7a2a; font-size: 10px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 3px 10px; border-radius: 100px;
+    }
+
+    /* ─── FAQ ─── */
+    .faq-bg { background: var(--white); }
+    .faq-wrap { max-width: 760px; }
+    .faq-item {
+      border: 1px solid rgba(201,168,76,0.2); border-radius: 12px;
+      margin-bottom: 10px; overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .faq-item.open { border-color: rgba(201,168,76,0.5); }
+    .faq-q {
+      width: 100%; background: none; border: none; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 22px; gap: 16px;
+      font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 600;
+      color: var(--navy); text-align: left;
+      transition: background 0.2s;
+    }
+    .faq-q:hover { background: rgba(201,168,76,0.04); }
+    .faq-item.open .faq-q { background: rgba(201,168,76,0.06); }
+    .faq-icon {
+      width: 28px; height: 28px; flex-shrink: 0;
+      background: var(--navy); color: var(--gold);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 16px; font-weight: 700; line-height: 1;
+      transition: transform 0.3s, background 0.2s;
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); background: var(--gold); color: var(--navy); }
+    .faq-a {
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.25s ease;
+      font-size: 14px; color: var(--gray); line-height: 1.75;
+      padding: 0 22px;
+    }
+    .faq-item.open .faq-a { max-height: 300px; padding: 0 22px 20px; }
+
+    /* ─── CTA BANNER ─── */
+    .cta-banner {
+      background: var(--navy); position: relative; overflow: hidden;
+      padding: 64px 5%; text-align: center;
+    }
+    .cta-banner::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 100% at 50% 50%, rgba(201,168,76,0.1) 0%, transparent 70%);
+    }
+    .cta-banner-inner { position: relative; z-index: 2; max-width: 620px; margin: 0 auto; }
+    .cta-banner h2 {
+      font-family: 'Playfair Display', serif; font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+      font-weight: 900; color: var(--white); margin-bottom: 14px; line-height: 1.2;
+    }
+    .cta-banner h2 em { font-style: normal; background: linear-gradient(135deg, var(--gold), var(--gold-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .cta-banner p { font-size: 15px; color: rgba(255,255,255,0.6); margin-bottom: 32px; line-height: 1.7; }
+    .cta-banner-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .cta-wa-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      color: var(--white); padding: 14px 28px;
+      border-radius: 8px; font-weight: 700; font-size: 15px;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .cta-wa-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(37,211,102,0.45); }
+
+    @media (max-width: 768px) {
+      .testi-grid { grid-template-columns: 1fr; }
+      .cta-banner-btns { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="scroll-bar" id="scrollBar"></div>
+  <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Kembali ke atas">↑</button>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="nav-logo">
+      <img src="images/icon.png" alt="Logo Bank" style="height:60px; margin-left:105px;">
+    </div>
+    <ul>
+      <li><a href="#produk">Produk Kredit</a></li>
+      <li><a href="#keunggulan">Keunggulan</a></li>
+      <li><a href="#simulasi">Simulasi</a></li>
+      <li><a href="#pengajuan" class="nav-cta">Ajukan Sekarang</a></li>
+    </ul>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="#produk" onclick="closeMenu()">Produk Kredit</a></li>
+      <li><a href="#keunggulan" onclick="closeMenu()">Keunggulan</a></li>
+      <li><a href="#simulasi" onclick="closeMenu()">Simulasi</a></li>
+      <li><a href="#pengajuan" onclick="closeMenu()">✦ Ajukan Sekarang</a></li>
+    </ul>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-grid"></div>
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-badge fade-up">Terpercaya Sejak 2008</div>
+        <h1 class="fade-up delay-1">Wujudkan Impian Anda Bersama <em>Bank Arto Moro</em></h1>
+        <p class="fade-up delay-2">Solusi kredit lengkap dengan proses cepat, bunga kompetitif, dan layanan personal untuk membantu Anda meraih tujuan finansial. Multiguna · KPR · Investasi · Modal Kerja.</p>
+        <div class="hero-btns fade-up delay-3">
+          <a href="#pengajuan" class="btn-primary">✦ Ajukan Kredit Sekarang</a>
+          <a href="#produk" class="btn-outline">Lihat Produk →</a>
+        </div>
+        <div class="hero-stats fade-up delay-4">
+          <div class="stat-item"><span class="stat-num">15K+</span><span class="stat-label">Nasabah Aktif</span></div>
+          <div class="stat-item"><span class="stat-num">3</span><span class="stat-label">Jenis Kredit</span></div>
+          <div class="stat-item"><span class="stat-num">24H</span><span class="stat-label">Proses Cepat</span></div>
+        </div>
+      </div>
+      <div style="flex-shrink:0; width:220px;">
+        <img src="images/aa.jpg" alt="Flyer Produk" style="width:100%; border-radius:16px; box-shadow:0 20px 60px rgba(0,0,0,0.5); border:2px solid rgba(201,168,76,0.3);">
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUK KREDIT -->
+  <section class="products-bg" id="produk">
+    <div class="section-tag">Produk Unggulan</div>
+    <h2 class="section-title">Pilih Kredit Sesuai<br>Kebutuhan Anda</h2>
+    <p class="section-sub">Bank Arto Moro menyediakan berbagai produk kredit yang fleksibel dengan persyaratan mudah dan proses persetujuan yang transparan.</p>
+    <div class="products-grid">
+
+      <!-- KRK -->
+      <div class="product-card">
+        <div class="product-icon">🏢</div>
+        <h3>Kredit Rekening Koran</h3>
+        <p>Fasilitas pinjaman modal kerja jangka waktu hingga 12 bulan yang memberikan keleluasaan bagi nasabah untuk melakukan penarikan dan penyetoran dana kapan saja sesuai kebutuhan.</p>
+        <div class="product-meta">
+          <div class="meta-row"><span class="meta-label">Bunga</span><span class="meta-val">Suku bunga bersaing</span></div>
+          <div class="meta-row"><span class="meta-label">Tenor angsuran</span><span class="meta-val">Maks. 10 tahun</span></div>
+          <div class="meta-row"><span class="meta-label">Plafon maks.</span><span class="meta-val">Rp 5.000.000.000,-</span></div>
+          <div class="meta-row"><span class="meta-label">Jaminan</span><span class="meta-val">SHM</span></div>
+        </div>
+        <div class="card-tabs">
+          <button class="card-tab active" onclick="switchTab(this,'krk-ung')">✦ Keunggulan</button>
+          <button class="card-tab" onclick="switchTab(this,'krk-syarat')">📋 Syarat &amp; Ketentuan</button>
+        </div>
+        <div id="krk-ung" class="card-panel active">
+          <ul class="panel-list">
+            <li>Suku bunga bersaing</li>
+            <li>Fasilitas penarikan dan penyetoran dana fleksibel sesuai kebutuhan usaha</li>
+            <li>Jangka waktu panjang hingga 10 tahun</li>
+            <li>Plafon maksimal Rp 5.000.000.000,-</li>
+            <li>Biaya administrasi, asuransi, dan provisi ringan</li>
+            <li>Jaminan berupa SHM</li>
+            <li>Jaminan dapat langsung diambil setelah pelunasan</li>
+          </ul>
+        </div>
+        <div id="krk-syarat" class="card-panel">
+          <ul class="panel-list">
+            <li>Copy KTP (Suami/Istri yang masih berlaku)</li>
+            <li>Copy KK &amp; NPWP</li>
+            <li>Copy Akta Nikah / Akta Cerai / Surat Keterangan Belum Menikah</li>
+            <li>Rekening Koran 6 bulan terakhir</li>
+            <li>Slip Gaji Terbaru</li>
+            <li>Surat Keterangan Kerja / Pegawai Tetap — wajib minimal 2 tahun masa kerja</li>
+            <li>Surat Ijin Praktek / Sertifikat (untuk Profesi)</li>
+            <li>Copy SHM / SHGB</li>
+            <li>Copy PBB terakhir</li>
+            <li>Copy IMB / bukti pengurusan IMB</li>
+            <li class="warn">BPR Arto Moro tidak pernah meminta sejumlah uang di muka sebagai tanda persetujuan kredit atau sebagai persyaratan pencairan kredit. Hati-hati terhadap modus penipuan kredit yang mengatasnamakan Bank Arto Moro.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- KMP -->
+      <div class="product-card">
+        <div class="product-icon">💼</div>
+        <h3>Kredit Multiguna / Personal</h3>
+        <p>Kredit Multiguna Bank Arto Moro merupakan fasilitas pinjaman yang dapat dimanfaatkan oleh masyarakat umum untuk berbagai kebutuhan, baik untuk keperluan pribadi maupun mendukung aktivitas usaha.</p>
+        <div class="product-meta">
+          <div class="meta-row"><span class="meta-label">Bunga</span><span class="meta-val">Suku bunga bersaing</span></div>
+          <div class="meta-row"><span class="meta-label">Tenor angsuran</span><span class="meta-val">Maks. 10 tahun</span></div>
+          <div class="meta-row"><span class="meta-label">Plafon maks.</span><span class="meta-val">Rp 5.000.000.000,-</span></div>
+          <div class="meta-row"><span class="meta-label">Jaminan</span><span class="meta-val">SHM</span></div>
+        </div>
+        <div class="card-tabs">
+          <button class="card-tab active" onclick="switchTab(this,'kmp-ung')">✦ Keunggulan</button>
+          <button class="card-tab" onclick="switchTab(this,'kmp-syarat')">📋 Syarat &amp; Ketentuan</button>
+        </div>
+        <div id="kmp-ung" class="card-panel active">
+          <ul class="panel-list">
+            <li>Bunga sangat kompetitif</li>
+            <li>Plafon kredit sampai dengan Rp5 Miliar</li>
+            <li>Jangka waktu kredit sampai dengan 5 tahun atau lebih (atas pertimbangan tertentu)</li>
+            <li>Dapat digunakan untuk berbagai kebutuhan</li>
+            <li>Dapat dilunasi lebih awal setelah jangka waktu tertentu</li>
+            <li>Biaya administrasi, asuransi, dan provisi ringan</li>
+            <li>Agunan berupa SHM/Tabungan Berjangka/Deposito Reguler</li>
+            <li>Jaminan dapat langsung diambil setelah pelunasan</li>
+          </ul>
+        </div>
+        <div id="kmp-syarat" class="card-panel">
+          <ul class="panel-list">
+            <li>Copy KTP (Suami/Istri yang masih berlaku)</li>
+            <li>Copy KK &amp; NPWP</li>
+            <li>Copy Akta Nikah / Akta Cerai / Surat Keterangan Belum Menikah</li>
+            <li>Rekening Koran 6 bulan terakhir</li>
+            <li>Slip Gaji Terbaru</li>
+            <li>Surat Keterangan Kerja / Pegawai Tetap — wajib minimal 2 tahun masa kerja</li>
+            <li>Surat Ijin Praktek / Sertifikat (untuk Profesi)</li>
+            <li>Copy SHM / SHGB</li>
+            <li>Copy PBB terakhir</li>
+            <li>Copy IMB / bukti pengurusan IMB</li>
+            <li class="warn">BPR Arto Moro tidak pernah meminta sejumlah uang di muka sebagai tanda persetujuan kredit atau sebagai persyaratan pencairan kredit. Hati-hati terhadap modus penipuan kredit yang mengatasnamakan Bank Arto Moro.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- KPR -->
+      <div class="product-card">
+        <div class="product-icon">🏠</div>
+        <h3>Kredit KPR</h3>
+        <p>Kredit Kepemilikan Rumah (KPR) merupakan fasilitas pembiayaan yang membantu nasabah dalam memiliki rumah dengan skema angsuran ringan dan tenor jangka panjang. Agunan yang digunakan dapat berupa SHM atas rumah yang sudah jadi maupun tanah yang masih dalam tahap pembangunan.</p>
+        <div class="product-meta">
+          <div class="meta-row"><span class="meta-label">Bunga</span><span class="meta-val">Suku bunga bersaing</span></div>
+          <div class="meta-row"><span class="meta-label">Tenor angsuran</span><span class="meta-val">Maks. 10 tahun</span></div>
+          <div class="meta-row"><span class="meta-label">Plafon maks.</span><span class="meta-val">Rp 5.000.000.000,-</span></div>
+          <div class="meta-row"><span class="meta-label">Jaminan</span><span class="meta-val">SHM</span></div>
+        </div>
+        <div class="card-tabs">
+          <button class="card-tab active" onclick="switchTab(this,'kpr-ung')">✦ Keunggulan</button>
+          <button class="card-tab" onclick="switchTab(this,'kpr-syarat')">📋 Syarat &amp; Ketentuan</button>
+        </div>
+        <div id="kpr-ung" class="card-panel active">
+          <ul class="panel-list">
+            <li>Suku bunga bersaing</li>
+            <li>Khusus untuk pembelian rumah tinggal yang ditempati sendiri oleh debitur atau tanah yang akan dibangun rumah tinggal</li>
+            <li>Jangka waktu kredit sampai dengan 10 tahun</li>
+            <li>Plafon maksimal Rp 5.000.000.000,-</li>
+            <li>Biaya administrasi, asuransi, dan provisi ringan</li>
+            <li>Jaminan berupa SHM</li>
+            <li>Jaminan dapat langsung diambil setelah pelunasan</li>
+          </ul>
+        </div>
+        <div id="kpr-syarat" class="card-panel">
+          <ul class="panel-list">
+            <li>Copy KTP (Suami/Istri yang masih berlaku)</li>
+            <li>Copy KK &amp; NPWP</li>
+            <li>Copy Akta Nikah / Akta Cerai / Surat Keterangan Belum Menikah</li>
+            <li>Rekening Koran 6 bulan terakhir</li>
+            <li>Slip Gaji Terbaru</li>
+            <li>Surat Keterangan Kerja / Pegawai Tetap — wajib minimal 2 tahun masa kerja</li>
+            <li>Surat Ijin Praktek / Sertifikat (untuk Profesi)</li>
+            <li>Copy SHM / SHGB</li>
+            <li>Copy PBB terakhir</li>
+            <li>Copy IMB / bukti pengurusan IMB</li>
+            <li class="warn">BPR Arto Moro tidak pernah meminta sejumlah uang di muka sebagai tanda persetujuan kredit atau sebagai persyaratan pencairan kredit. Hati-hati terhadap modus penipuan kredit yang mengatasnamakan Bank Arto Moro.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- KEUNGGULAN -->
+  <section class="benefits-bg" id="keunggulan">
+    <div class="section-tag">Mengapa Kami</div>
+    <h2 class="section-title">Keunggulan Bank<br>Arto Moro</h2>
+    <p class="section-sub">Kami berkomitmen memberikan layanan perbankan terbaik dengan proses yang mudah dan transparan.</p>
+    <div class="benefits-grid">
+      <div class="benefit-item reveal"><span class="benefit-num">01</span><h4>Proses Cepat &amp; Mudah</h4><p>Pengajuan bisa dilakukan online. Keputusan kredit dalam 1×24 jam setelah dokumen lengkap.</p></div>
+      <div class="benefit-item reveal"><span class="benefit-num">02</span><h4>Bunga Kompetitif</h4><p>Suku bunga bersaing dengan simulasi angsuran yang transparan sejak awal pengajuan.</p></div>
+      <div class="benefit-item reveal"><span class="benefit-num">03</span><h4>Syarat Dokumen Ringan</h4><p>Cukup KTP, slip gaji, dan rekening koran 3 bulan terakhir. Tidak perlu dokumen yang berlebihan.</p></div>
+      <div class="benefit-item reveal"><span class="benefit-num">04</span><h4>Layanan Personal</h4><p>Relationship manager khusus siap membantu dan mendampingi Anda dari pengajuan hingga pencairan.</p></div>
+      <div class="benefit-item reveal"><span class="benefit-num">05</span><h4>Terdaftar &amp; Diawasi OJK</h4><p>Bank Arto Moro beroperasi di bawah pengawasan Otoritas Jasa Keuangan. Aman dan terpercaya.</p></div>
+      <div class="benefit-item reveal"><span class="benefit-num">06</span><h4>Cicilan Fleksibel</h4><p>Pilih tenor dan jumlah cicilan yang sesuai kemampuan. Ada opsi pelunasan dipercepat tanpa penalti.</p></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       SIMULASI — LAYOUT 2 KOLOM BERSIH
+  ═══════════════════════════════════════ -->
+  <section class="sim-section" id="simulasi">
+    <div class="section-tag">Kalkulator Kredit</div>
+    <h2 class="section-title">Simulasi Angsuran</h2>
+    <p class="section-sub">Hitung estimasi cicilan bulanan Anda secara instan, lalu lihat tabel referensi angsuran di samping.</p>
+
+    <div class="sim-layout">
+
+      <!-- Kolom Kiri: Kalkulator -->
+      <div class="sim-calculator">
+        <h3>🧮 Kalkulator Kredit</h3>
+        <p>Isi jumlah pinjaman, bunga, dan tenor untuk melihat estimasi cicilan.</p>
+
+        <div class="sim-input-grid">
+          <div class="sim-field">
+            <label>Jumlah Pinjaman (Rp)</label>
+            <input type="number" id="sim-pokok" placeholder="Contoh: 50000000" oninput="hitungSimulasi()">
+          </div>
+          <div class="sim-field">
+            <label>Bunga per Tahun (%)</label>
+            <input type="number" id="sim-bunga" placeholder="Contoh: 9" step="0.5" oninput="hitungSimulasi()">
+          </div>
+        </div>
+
+        <div class="tenor-wrap">
+          <label>Tenor Pinjaman</label>
+          <div class="tenor-slider-row">
+            <input type="range" id="sim-tenor" min="12" max="120" step="12" value="60"
+              oninput="updateTenorLabel(); hitungSimulasi()">
+            <span class="tenor-badge" id="tenor-label">60 bln · 5 thn</span>
+          </div>
+          <div class="tenor-minmax">
+            <span>12 bulan</span>
+            <span>120 bulan</span>
+          </div>
+        </div>
+
+        <!-- Hasil -->
+        <div id="sim-hasil" class="sim-result">
+          <div class="sim-result-grid">
+            <div class="res-block">
+              <span class="res-label">Cicilan / Bulan</span>
+              <div id="res-cicilan" class="res-value gold"></div>
+            </div>
+            <div class="res-block">
+              <span class="res-label">Total Bayar</span>
+              <div id="res-total" class="res-value white"></div>
+            </div>
+            <div class="res-block">
+              <span class="res-label">Total Bunga</span>
+              <div id="res-bunga" class="res-value green"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="sim-empty" class="sim-empty">
+          <span>📊</span>
+          Isi jumlah pinjaman dan bunga untuk melihat hasil simulasi
+        </div>
+      </div>
+
+      <!-- Bawah: Tabel Referensi -->
+      <div class="sim-tabel">
+        <div class="sim-tabel-img">
+          <img src="images/ab.jpg" alt="Tabel Angsuran Referensi">
+        </div>
+        <div class="sim-tabel-info">
+          <h3>📊 Tabel Angsuran Referensi</h3>
+          <p style="font-size:14px; color:var(--gray); line-height:1.7;">
+            Estimasi angsuran per bulan berdasarkan plafon dan tenor pilihan. Plafon tersedia mulai
+            <strong>Rp 100 juta</strong> hingga <strong>Rp 2 Miliar</strong>, dengan pilihan tenor 12, 24, 36, hingga 48 bulan.
+            Semua angka merupakan perkiraan — angka final dapat berbeda tergantung suku bunga yang berlaku saat pengajuan.
+          </p>
+          <div class="tabel-tags">
+            <span class="tabel-tag">✓ Proses Cepat</span>
+            <span class="tabel-tag">✓ Syarat Mudah</span>
+            <span class="tabel-tag">✓ Bunga Bersaing</span>
+            <span class="tabel-tag">✓ Plafon Tinggi</span>
+            <span class="tabel-tag">✓ Jaminan Aman</span>
+          </div>
+          <div class="tabel-note">
+            <strong>📌 Catatan Penting:</strong><br>
+            Plafon &amp; jangka waktu bisa disesuaikan dengan kebutuhan. Hubungi marketing kami untuk penawaran terbaik sesuai profil Anda.
+            <br><br>
+            <strong>🏦 Bank Arto Moro</strong> berizin dan diawasi oleh OJK · Peserta Penjaminan LPS
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- TESTIMONI -->
+  <section class="testi-bg" id="testimoni">
+    <div class="section-tag reveal">Testimoni Nasabah</div>
+    <h2 class="section-title reveal">Apa Kata Mereka<br>Tentang Kami</h2>
+    <p class="section-sub reveal">Ribuan nasabah telah mempercayakan kebutuhan kredit mereka kepada Bank Arto Moro.</p>
+    <div class="testi-grid">
+      <div class="testi-card reveal reveal-delay-1">
+        <span class="testi-badge">KPR</span>
+        <span class="testi-quote">"</span>
+        <p class="testi-text">Prosesnya sangat cepat dan tim marketingnya ramah sekali. Dalam waktu kurang dari seminggu, KPR saya sudah disetujui. Tidak nyangka semudah ini!</p>
+        <div class="testi-footer">
+          <div class="testi-avatar">BS</div>
+          <div>
+            <div class="testi-stars">★★★★★</div>
+            <div class="testi-name">Budi Santoso</div>
+            <div class="testi-role">Karyawan Swasta · Semarang</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal reveal-delay-2">
+        <span class="testi-badge">Multiguna</span>
+        <span class="testi-quote">"</span>
+        <p class="testi-text">Saya pakai Kredit Multiguna untuk modal usaha warung makan. Syaratnya tidak ribet, bunga ringan, dan cicilan bisa disesuaikan dengan penghasilan saya. Sangat membantu!</p>
+        <div class="testi-footer">
+          <div class="testi-avatar">SR</div>
+          <div>
+            <div class="testi-stars">★★★★★</div>
+            <div class="testi-name">Siti Rahayu</div>
+            <div class="testi-role">Wirausaha · Ungaran</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal reveal-delay-3">
+        <span class="testi-badge">Rek. Koran</span>
+        <span class="testi-quote">"</span>
+        <p class="testi-text">Kredit Rekening Koran memudahkan arus kas bisnis saya. Bisa tarik dan setor kapan saja sesuai kebutuhan. Mitra bisnis terpercaya untuk jangka panjang.</p>
+        <div class="testi-footer">
+          <div class="testi-avatar">AW</div>
+          <div>
+            <div class="testi-stars">★★★★★</div>
+            <div class="testi-name">Ahmad Wibowo</div>
+            <div class="testi-role">Pengusaha · Demak</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-bg" id="faq">
+    <div class="section-tag reveal">FAQ</div>
+    <h2 class="section-title reveal">Pertanyaan yang<br>Sering Ditanyakan</h2>
+    <p class="section-sub reveal">Temukan jawaban atas pertanyaan umum seputar pengajuan kredit di Bank Arto Moro.</p>
+    <div class="faq-wrap">
+      <div class="faq-item reveal reveal-delay-1">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>Berapa lama proses persetujuan kredit?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">Proses persetujuan kredit umumnya memakan waktu <strong>1×24 jam</strong> setelah seluruh dokumen persyaratan dinyatakan lengkap dan valid oleh tim analis kami. Untuk pengajuan di atas Rp 500 juta, proses dapat memakan waktu 2–3 hari kerja.</div>
+      </div>
+      <div class="faq-item reveal reveal-delay-2">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>Apakah bisa mengajukan kredit tanpa slip gaji?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">Untuk nasabah wiraswasta atau profesional, slip gaji dapat digantikan dengan <strong>laporan keuangan usaha</strong>, rekening koran 6 bulan terakhir, atau Surat Ijin Usaha (SIUP/NIB). Silakan konsultasikan kebutuhan Anda dengan tim marketing kami.</div>
+      </div>
+      <div class="faq-item reveal reveal-delay-3">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>Apakah ada biaya di muka sebelum kredit cair?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a"><strong>Tidak ada.</strong> Bank Arto Moro tidak pernah meminta pembayaran di muka dalam bentuk apapun sebagai syarat persetujuan atau pencairan kredit. Jika ada pihak yang mengatasnamakan Bank Arto Moro dan meminta uang muka, harap laporkan segera ke kantor kami.</div>
+      </div>
+      <div class="faq-item reveal reveal-delay-4">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>Apa saja jenis agunan yang bisa digunakan?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">Agunan yang dapat digunakan meliputi: <strong>Sertifikat Hak Milik (SHM)</strong>, Sertifikat Hak Guna Bangunan (SHGB), Tabungan Berjangka, dan Deposito Reguler. Agunan akan dikembalikan langsung setelah pelunasan kredit.</div>
+      </div>
+      <div class="faq-item reveal reveal-delay-5">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>Bisakah kredit dilunasi lebih awal?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">Ya, pelunasan dipercepat (<em>early repayment</em>) diperbolehkan setelah melewati jangka waktu tertentu yang disepakati dalam perjanjian kredit. Untuk detail ketentuan dan apakah dikenakan biaya pelunasan, silakan hubungi tim marketing kami.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <div class="cta-banner">
+    <div class="cta-banner-inner">
+      <h2 class="reveal">Siap Mewujudkan<br><em>Impian Anda?</em></h2>
+      <p class="reveal reveal-delay-1">Jangan tunda lagi. Ajukan kredit sekarang dan rasakan kemudahan layanan Bank Arto Moro — proses cepat, transparan, dan terpercaya sejak 2008.</p>
+      <div class="cta-banner-btns reveal reveal-delay-2">
+        <a href="#pengajuan" class="btn-primary">✦ Ajukan Kredit Sekarang</a>
+        <a href="https://wa.me/6281327890199" class="cta-wa-btn" target="_blank">💬 Hubungi via WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORM PENGAJUAN -->
+  <section class="form-section" id="pengajuan">
+    <div class="form-wrapper">
+      <div class="form-info">
+        <div class="section-tag">Pengajuan Kredit</div>
+        <h2 class="section-title">Mulai Pengajuan<br>Kredit Anda</h2>
+        <p class="section-sub">Isi formulir di samping dan tim kami akan segera menghubungi Anda melalui WhatsApp dalam waktu singkat.</p>
+        <div class="form-steps">
+          <div class="step"><div class="step-num">1</div><div class="step-text"><h5>Isi Formulir</h5><p>Lengkapi data diri dan informasi kredit yang Anda butuhkan.</p></div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-text"><h5>Tim Kami Hubungi Anda</h5><p>Petugas kredit akan menghubungi Anda via WhatsApp dalam 1×24 jam.</p></div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-text"><h5>Siapkan Dokumen</h5><p>KTP, slip gaji/SIUP, dan rekening koran 3 bulan terakhir.</p></div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-text"><h5>Dana Cair</h5><p>Setelah persetujuan, dana langsung ditransfer ke rekening Anda.</p></div></div>
+        </div>
+      </div>
+      <div class="form-card">
+        <h3>Formulir Pengajuan Kredit</h3>
+        <p>Semua data Anda terjaga kerahasiaannya.</p>
+        <div class="form-group">
+          <label>Nama Lengkap <span>*</span></label>
+          <input type="text" id="f-nama" placeholder="Masukkan nama sesuai KTP">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nomor WhatsApp <span>*</span></label>
+            <input type="tel" id="f-wa" placeholder="08xxxxxxxxxx">
+          </div>
+          <div class="form-group">
+            <label>NIK / KTP <span>*</span></label>
+            <input type="text" id="f-nik" placeholder="16 digit NIK" maxlength="16">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Jenis Kredit <span>*</span></label>
+            <select id="f-jenis">
+              <option value="">-- Pilih Jenis Kredit --</option>
+              <option>KPR – Kredit Pemilikan Rumah</option>
+              <option>Kredit Multiguna / Personal</option>
+              <option>Kredit Rekening Koran</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Pekerjaan <span>*</span></label>
+            <select id="f-pekerjaan">
+              <option value="">-- Pilih Pekerjaan --</option>
+              <option>Karyawan Swasta</option>
+              <option>PNS / ASN</option>
+              <option>Wiraswasta / Pengusaha</option>
+              <option>Profesional (Dokter, Notaris, dll)</option>
+              <option>Lainnya</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Penghasilan per Bulan <span>*</span></label>
+            <select id="f-gaji">
+              <option value="">-- Pilih Rentang --</option>
+              <option>Di bawah Rp 3 juta</option>
+              <option>Rp 3 – 5 juta</option>
+              <option>Rp 5 – 10 juta</option>
+              <option>Rp 10 – 20 juta</option>
+              <option>Di atas Rp 20 juta</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Rencana Nominal <span>*</span></label>
+            <select id="f-nominal">
+              <option value="">Pilih Nominal</option>
+              <option>Rp 100 Jt - 499 Jt</option>
+              <option>Rp 500 Jt - 999 Jt</option>
+              <option>&gt; Rp 1000 Jt / 1 Miliar</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Kota / Lokasi Tempat Tinggal <span>*</span></label>
+            <input type="text" id="f-kota-tinggal" placeholder="Contoh: Semarang">
+          </div>
+          <div class="form-group">
+            <label>Kota / Lokasi Jaminan SHM <span>*</span></label>
+            <select id="f-kota-jaminan">
+              <option value="">-- Pilih Kota --</option>
+              <option>Kota Semarang</option>
+              <option>Jawa Tengah</option>
+              <option>Yogyakarta</option>
+              <option>Lain - lain</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Pesan / Keterangan Tambahan</label>
+          <textarea id="f-pesan" placeholder="Ceritakan kebutuhan kredit Anda secara singkat..."></textarea>
+        </div>
+        <button class="submit-btn" onclick="kirimWA()">
+          <span>💬</span> Kirim via WhatsApp Sekarang
+        </button>
+        <p class="form-note">Dengan mengklik tombol di atas, Anda akan diarahkan ke WhatsApp.<br>Data Anda aman dan tidak akan disalahgunakan.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="nav-logo">
+          <img src="images/icon.png" alt="Logo Bank" style="height:60px; margin-left:105px;">
+        </div>
+        <p>Mitra finansial terpercaya untuk mewujudkan impian Anda. Terdaftar dan diawasi oleh Otoritas Jasa Keuangan (OJK).</p>
+      </div>
+      <div class="footer-links">
+        <h5>Produk</h5>
+        <ul>
+          <li><a href="#produk">KPR</a></li>
+          <li><a href="#produk">Kredit Multiguna</a></li>
+          <li><a href="#produk">Kredit Rekening Koran</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h5>Layanan</h5>
+        <ul>
+          <li><a href="#simulasi">Simulasi Kredit</a></li>
+          <li><a href="#pengajuan">Pengajuan Online</a></li>
+          <li><a href="#keunggulan">Tentang Kami</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h5>Kontak</h5>
+        <ul>
+          <li><a href="https://wa.me/6281327890199">WhatsApp: 0813 2789 0199</a></li>
+          <li><a href="#">info@bbprartomoro.co.id</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Bank Arto Moro. Semua hak dilindungi undang-undang.</p>
+      <p style="color:rgba(255,255,255,0.2);">Diawasi oleh OJK · LPS Anggota</p>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/6281327890199" class="wa-float" target="_blank" title="Chat WhatsApp">💬</a>
+
+  <script>
+    const WA_NUMBER = '6281327890199';
+
+    function switchTab(btn, panelId) {
+      const card = btn.closest('.product-card');
+      card.querySelectorAll('.card-tab').forEach(t => t.classList.remove('active'));
+      card.querySelectorAll('.card-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(panelId).classList.add('active');
+    }
+
+    function updateTenorLabel() {
+      const v = parseInt(document.getElementById('sim-tenor').value);
+      const tahun = Math.floor(v / 12);
+      document.getElementById('tenor-label').textContent = v + ' bln' + (tahun > 0 ? ' · ' + tahun + ' thn' : '');
+    }
+
+    function hitungSimulasi() {
+      const pokok = parseFloat(document.getElementById('sim-pokok').value);
+      const bungaTahunan = parseFloat(document.getElementById('sim-bunga').value);
+      const tenor = parseInt(document.getElementById('sim-tenor').value);
+
+      const hasilEl = document.getElementById('sim-hasil');
+      const emptyEl = document.getElementById('sim-empty');
+
+      if (!pokok || !bungaTahunan || !tenor) {
+        hasilEl.style.display = 'none';
+        emptyEl.style.display = 'block';
+        return;
+      }
+
+      const r = (bungaTahunan / 100) / 12;
+      const cicilan = r === 0
+        ? pokok / tenor
+        : pokok * r * Math.pow(1 + r, tenor) / (Math.pow(1 + r, tenor) - 1);
+      const total = cicilan * tenor;
+
+      const fmt = n => 'Rp ' + Math.round(n).toLocaleString('id-ID');
+      document.getElementById('res-cicilan').textContent = fmt(cicilan);
+      document.getElementById('res-total').textContent = fmt(total);
+      document.getElementById('res-bunga').textContent = fmt(total - pokok);
+
+      hasilEl.style.display = 'block';
+      emptyEl.style.display = 'none';
+    }
+
+
+    // Scroll progress bar
+    window.addEventListener('scroll', function() {
+      const scrolled = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+      document.getElementById('scrollBar').style.width = scrolled + '%';
+      const st = document.getElementById('scrollTop');
+      if (window.scrollY > 400) st.classList.add('visible');
+      else st.classList.remove('visible');
+    });
+
+    // Scroll reveal
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('revealed'); revealObserver.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // FAQ accordion
+    function toggleFaq(btn) {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
+
+    function toggleMenu() {
+      document.getElementById('mobileMenu').classList.toggle('open');
+    }
+    function closeMenu() {
+      document.getElementById('mobileMenu').classList.remove('open');
+    }
+    document.addEventListener('click', function(e) {
+      const menu = document.getElementById('mobileMenu');
+      if (!e.target.closest('nav') && !e.target.closest('.mobile-menu')) {
+        menu.classList.remove('open');
+      }
+    });
+
+    function kirimWA() {
+      const nama = document.getElementById('f-nama').value.trim();
+      const wa = document.getElementById('f-wa').value.trim();
+      const nik = document.getElementById('f-nik').value.trim();
+      const jenis = document.getElementById('f-jenis').value;
+      const pekerjaan = document.getElementById('f-pekerjaan').value;
+      const gaji = document.getElementById('f-gaji').value;
+      const nominal = document.getElementById('f-nominal').value;
+      const kotaTinggal = document.getElementById('f-kota-tinggal').value.trim();
+      const kotaJaminan = document.getElementById('f-kota-jaminan').value;
+      const pesan = document.getElementById('f-pesan').value.trim();
+
+      if (!nama || !wa || !nik || !jenis || !pekerjaan || !gaji || !nominal || !kotaTinggal || !kotaJaminan) {
+        alert('Mohon lengkapi semua field yang wajib diisi (*)');
+        return;
+      }
+
+      const tgl = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' });
+      const msg =
+        '*PENGAJUAN KREDIT BARU*\n*Bank Arto Moro*\n━━━━━━━━━━━━━━━━━━━━\n' +
+        'Tanggal: ' + tgl + '\n\n' +
+        '*DATA NASABAH*\n' +
+        '• Nama             : ' + nama + '\n' +
+        '• NIK              : ' + nik + '\n' +
+        '• No. WhatsApp     : ' + wa + '\n' +
+        '• Kota Tinggal     : ' + kotaTinggal + '\n' +
+        '• Pekerjaan        : ' + pekerjaan + '\n' +
+        '• Penghasilan      : ' + gaji + '\n\n' +
+        '*INFO KREDIT*\n' +
+        '• Jenis Kredit     : ' + jenis + '\n' +
+        '• Rencana Nominal  : ' + nominal + '\n' +
+        '• Kota Jaminan SHM : ' + kotaJaminan + '\n\n' +
+        '*Keterangan:*\n' + (pesan || '-') + '\n' +
+        '━━━━━━━━━━━━━━━━━━━━\n' +
+        '_Mohon segera dihubungi untuk tindak lanjut._';
+
+      window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg), '_blank');
+      tampilkanPopup(nama);
+    }
+    function tampilkanPopup(nama) {
+      const sapaan = nama ? nama.split(' ')[0] : 'Bapak/Ibu';
+      document.getElementById('popupNama').textContent = sapaan;
+      const overlay = document.getElementById('popupSukses');
+      overlay.classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+    function tutupPopup(e) {
+      if (e && e.target !== document.getElementById('popupSukses') && e.type === 'click') return;
+      const overlay = document.getElementById('popupSukses');
+      overlay.classList.remove('show');
+      document.body.style.overflow = '';
+    }
+  </script>
+
+  <!-- POPUP SUKSES -->
+  <div class="popup-overlay" id="popupSukses" onclick="tutupPopup(event)">
+    <div class="popup-card">
+      <div class="popup-icon-ring">✅</div>
+      <div class="popup-tag">Pengajuan Terkirim</div>
+      <h2 class="popup-title">Terima Kasih,<br><span class="popup-name" id="popupNama">Bapak/Ibu</span>!</h2>
+      <div class="popup-divider"></div>
+      <p class="popup-desc">
+        Data pengajuan kredit Anda telah kami terima.<br>
+        Tim marketing Bank Arto Moro akan segera menghubungi Anda melalui <strong>WhatsApp</strong> dalam waktu <strong>1×24 jam</strong>.
+      </p>
+      <div class="popup-steps">
+        <div class="popup-step">
+          <div class="popup-step-icon">📋</div>
+          <span>Data Diterima</span>
+        </div>
+        <div class="popup-step">
+          <div class="popup-step-icon">🔍</div>
+          <span>Verifikasi Awal</span>
+        </div>
+        <div class="popup-step">
+          <div class="popup-step-icon">💬</div>
+          <span>Kami Hubungi</span>
+        </div>
+        <div class="popup-step">
+          <div class="popup-step-icon">💰</div>
+          <span>Dana Cair</span>
+        </div>
+      </div>
+      <button class="popup-close-btn" onclick="tutupPopup()">Oke, Saya Mengerti</button>
+      <p class="popup-note">Harap cek WhatsApp Anda secara berkala</p>
+    </div>
+  </div>
+</body>
+</html>
